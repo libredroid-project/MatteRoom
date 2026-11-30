@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-background: #F7F7F5;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F1F2F4;
+  --color-border: #E5E7EB;
+  --color-ink: #111214;
+  --color-muted: #646A73;
+  --color-accent: #2563EB;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F7F7F5;
+    color: #111214;
+    font-family: var(--font-sans);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  html.dark {
+    background-color: #050507;
+    color: #FFFFFF;
+    color-scheme: dark;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.checkerboard-light {
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(45deg, #ECEEF2 25%, transparent 25%),
+    linear-gradient(-45deg, #ECEEF2 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #ECEEF2 75%),
+    linear-gradient(-45deg, transparent 75%, #ECEEF2 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+.dark .checkerboard-light {
+  background-color: #111114;
+  background-image:
+    linear-gradient(45deg, #1C1C22 25%, transparent 25%),
+    linear-gradient(-45deg, #1C1C22 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1C1C22 75%),
+    linear-gradient(-45deg, transparent 75%, #1C1C22 75%);
+}
+
+.studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: #E2E5EA;
+  outline: none;
+}
+
+.dark .studio-range {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #111214;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.studio-range::-webkit-slider-thumb:hover {
+  background: #2563EB;
+  transform: scale(1.12);
+}
+
+.dark .studio-range::-webkit-slider-thumb {
+  background: #FFFFFF;
+  border: 2px solid #09090B;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3), 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+.dark .studio-range::-webkit-slider-thumb:hover {
+  background: #FFFFFF;
+  transform: scale(1.16);
+}
+
+.studio-range::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #111214;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.studio-range::-moz-range-thumb:hover {
+  background: #2563EB;
+  transform: scale(1.12);
+}
+
+.dark .studio-range::-moz-range-thumb {
+  background: #FFFFFF;
+  border: 2px solid #09090B;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3), 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+.dark .studio-range::-moz-range-thumb:hover {
+  background: #FFFFFF;
+  transform: scale(1.16);
+}
+
+/* React Bits: ShinyText monochrome specular sweep */
+@keyframes rb-shine {
+  0% {
+    background-position: 100%;
+  }
+  100% {
+    background-position: -100%;
+  }
+}
+
+.rb-shiny-text {
+  background-image: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.68) 38%,
+    rgba(255, 255, 255, 1) 50%,
+    rgba(255, 255, 255, 0.68) 62%
+  );
+  background-size: 220% 100%;
+  animation-name: rb-shine;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* React Bits: StarBorder orbital monochrome beam */
+@keyframes rb-star-bottom {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-100%, 0%);
+    opacity: 0;
+  }
+}
+
+@keyframes rb-star-top {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(100%, 0%);
+    opacity: 0;
+  }
+}
+
+.rb-star-beam-bottom {
+  animation-name: rb-star-bottom;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.rb-star-beam-top {
+  animation-name: rb-star-top;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+/* React Bits: GlareHover diagonal glass sweep */
+.rb-glare-sweep {
+  position: absolute;
+  inset: -40%;
+  z-index: 20;
+  background: linear-gradient(
+    -35deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 58%
+  );
+  transform: translateX(-110%) translateY(-10%);
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rb-glare-host:hover .rb-glare-sweep {
+  transform: translateX(110%) translateY(10%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-shiny-text,
+  .rb-star-beam-bottom,
+  .rb-star-beam-top {
+    animation: none !important;
+  }
+  .rb-glare-sweep {
+    display: none;
+  }
+}

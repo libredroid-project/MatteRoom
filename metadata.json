@@ -1,0 +1,8 @@
+{
+  "name": "MatteRoom",
+  "description": "Effortlessly remove backgrounds and refine product photos using simple text instructions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
